@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Suivi du rapport DVF</title>
+
+    <meta th:if="${demande.statut.name() == 'EN_ATTENTE'
+               or demande.statut.name() == 'EN_COURS'}"
+          http-equiv="refresh" content="2">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #172033;
+            padding: 40px 20px;
+        }
+        main {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+        }
+        .bouton {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Suivi de votre rapport</h1>
+
+    <p>Identifiant : <span th:text="${demande.id}"></span></p>
+
+    <p>Statut : <strong th:text="${demande.statut}"></strong></p>
+
+    <p th:if="${demande.statut.name() == 'EN_ATTENTE'}">
+        Votre demande est dans la file d'attente.
+    </p>
+
+    <p th:if="${demande.statut.name() == 'EN_COURS'}">
+        Votre rapport est en cours de génération.
+    </p>
+
+    <div th:if="${demande.statut.name() == 'TERMINEE'}">
+        <p>Votre rapport est disponible !</p>
+
+        <a class="bouton"
+           th:href="@{/rapports/{id}/telecharger(id=${demande.id})}">
+            Télécharger le PDF
+        </a>
+    </div>
+
+    <p th:if="${demande.statut.name() == 'EN_ERREUR'}"
+       style="color:red">
+        Une erreur est survenue pendant le traitement.
+    </p>
+
+    <p><a href="/">Nouvelle recherche</a></p>
+</main>
+</body>
+</html>
+// écran de suivi de commande des que ma commande est prete je peux la recup
